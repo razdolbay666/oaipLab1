@@ -2,6 +2,42 @@
 
 #define MAX_SIZE 20
 
+const double kPi = 3.141592653589;
+
+double CelsiusToFahrenheit(double temperature) {
+    double ans = temperature * 9 / 5 + 32;
+    return ans;
+}
+
+double Power(double base, int exponent) {
+    double power = base;
+    double cnt = 1;
+    while (cnt < exponent) {
+        power = power * base;
+        cnt++;
+    }
+    return power;
+}
+
+unsigned int Factorial(unsigned int number) {
+    if (number == 0) {
+        return 0;
+    }
+    int cnt = 2;
+    int ans = 1;
+    while (cnt <= number) {
+        ans = ans * cnt;
+        cnt++;
+    }
+    return ans;
+};
+
+double Sin(double x) {
+    double ans = x - (Power(x, 3) / 6) + (Power(x, 5) / 120) - (Power(x, 7) / 5040) + (Power(x, 9) / 362880) - (Power(x, 11) / 6227020800);
+    return ans;
+}
+
+
 void CreateStudentFileEz(void);
 void GenerateHelloC(void);
 void FindMaxOfThree(void);
@@ -138,7 +174,24 @@ int main(void) {
         printf("Введите пять чисел через пробел: ");
         scanf_s("%lld %lld %lld %lld %lld", &first_num, &second_num, &third_num, &fouth_num, &fifth_num);
         MaxOfFive(first_num, second_num, third_num, fouth_num, fifth_num);
-        return 0;
+
+
+    printf("Другие изменения");
+
+
+    double temperature1 = 36;
+    double temperature2 = CelsiusToFahrenheit(temperature1);
+    printf("%f\n", temperature2);
+
+    double power = Power(3, 3);
+    printf("%f\n", power);
+
+    unsigned int factorial = Factorial(4);
+    printf("%u\n", factorial);
+
+    double sin = Sin(kPi / 6);
+    printf("%f\n", sin);
+
 
     return 0;
 }
