@@ -18,6 +18,68 @@ void CountSemicolonsPrefix(void);
 void CreateSimpleHtml(void);
 void CreateCategorizedHtmlVariant19(void);
 
+static void MaxOfTwo(long long first_num, long long second_num) { //2.1.1
+    if (first_num > second_num) {
+        printf("%lld большее число\n%lld меньшее число\n\n", first_num, second_num);
+    } else if (first_num < second_num) {
+        printf("%lld большее число\n%lld меньшее число\n\n", second_num, first_num);
+    } else {
+        printf("Числа равны\n\n");
+    }
+}
+
+static void MaxOfThree(long long first_num,           //2.1.2
+                       long long second_num,
+                       long long third_num) {
+    if (first_num >= second_num && first_num >= third_num) {
+        printf("%lld наибольшее\n\n",first_num);
+    } else if (second_num >= first_num && second_num >= third_num) {
+        printf("%lld наибольшее\n\n", second_num);
+    } else {
+        printf("%lld наибольшее\n\n", third_num);
+    }
+}
+
+static void WarmCold(int temperature) {             //2.1.3
+    if (temperature < 18) {
+        printf("холодно\n\n");
+    } else if (temperature < 22) {
+        printf("прохладно\n\n");
+    } else if (temperature < 26) {
+        printf("тепло\n\n");
+    } else {
+        printf("жарко\n\n");
+    }
+}
+
+static void MaxOfFive(long long first_num,           //2.1.4
+                      long long second_num,
+                      long long third_num,
+                      long long fouth_num,
+                      long long fifth_num) {
+    long long temp1, temp2;
+    if (first_num >= second_num) {
+        temp1 = first_num;
+    } else {
+        temp1 = second_num;
+    }
+
+    if (third_num >= fouth_num) {
+        temp2 = third_num;
+    } else {
+        temp2 = fouth_num;
+    }
+
+    if (temp1 >= temp2 && temp1 >= fifth_num) {
+        printf("%lld наибольшее\n\n", temp1);
+    } else if (temp2 >= temp1 && temp2 >= fifth_num) {
+        printf("%lld наибольшее\n\n", temp2);
+    } else {
+        printf("%lld наибольшее\n\n", fifth_num);
+    }
+}
+
+
 int main(void) {
     // ---- 8.1 ----
     CreateStudentFileEz();          // 8.1.1  (файл о студенте)
@@ -50,7 +112,33 @@ int main(void) {
     CreateCategorizedHtmlVariant19();    // 8.3.2  (<b> для слов ≤3 букв, <i> для слов из маленьких букв)
 
 
-    printf("Изначальные изменения");
+    long long first_num, second_num, third_num, fouth_num, fifth_num;
+    
+        printf("Введите два числа через пробел: ");
+        scanf_s("%lld %lld", &first_num, &second_num);
+        MaxOfTwo(first_num, second_num);
+    
+        printf("Введите три числа через пробел: ");
+        scanf_s("%lld %lld %lld", &first_num, &second_num, &third_num);
+        MaxOfThree(first_num, second_num, third_num);
+    
+        int temperature;
+        printf("Введите температуру: ");
+        scanf_s("%d", &temperature);
+        WarmCold(temperature);
+    
+        printf("Введите температуру: ");
+        scanf_s("%d", &temperature);
+        WarmCold(temperature);
+    
+        printf("Введите температуру: ");
+        scanf_s("%d", &temperature);
+        WarmCold(temperature);
+    
+        printf("Введите пять чисел через пробел: ");
+        scanf_s("%lld %lld %lld %lld %lld", &first_num, &second_num, &third_num, &fouth_num, &fifth_num);
+        MaxOfFive(first_num, second_num, third_num, fouth_num, fifth_num);
+        return 0;
 
     return 0;
 }
