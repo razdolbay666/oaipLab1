@@ -174,10 +174,9 @@ int main(void) {
         printf("Введите пять чисел через пробел: ");
         scanf_s("%lld %lld %lld %lld %lld", &first_num, &second_num, &third_num, &fouth_num, &fifth_num);
         MaxOfFive(first_num, second_num, third_num, fouth_num, fifth_num);
-        return 0;
 
 
-    printf("Другие изменеия");
+    printf("Другие изменения");
 
 
     double temperature1 = 36;
